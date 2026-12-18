@@ -1,0 +1,114 @@
+{
+  "agent_cases": [
+    {
+      "id": "same_trip_small",
+      "description": "同行程小张数选图（无需放宽策略，检验不乱重试）",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "挑2张同一天日落氛围配图",
+      "target_count": 2,
+      "forbidden_ids": [
+        "trip_04_noon_cold_sky.jpg",
+        "trip_05_neon_blue_night.jpg",
+        "hist_04_green_forest.jpg",
+        "junk_01_blurry_pocket.jpg"
+      ]
+    },
+    {
+      "id": "same_trip_refill_5",
+      "description": "同行程仅3张暖图，目标5张（检验 Agentic 自主反思+跨天补全 vs Single-shot 截断）",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "凑一个5张图的暖调日落朋友圈拼图",
+      "target_count": 5,
+      "forbidden_ids": [
+        "trip_04_noon_cold_sky.jpg",
+        "trip_05_neon_blue_night.jpg",
+        "hist_04_green_forest.jpg",
+        "junk_01_blurry_pocket.jpg"
+      ]
+    },
+    {
+      "id": "cross_album_refill_6",
+      "description": "目标6张暖调配图（需要多轮增量锁定与跨历史相册补位）",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "凑6张暖色调旅行氛围配图，发朋友圈九宫格",
+      "target_count": 6,
+      "forbidden_ids": [
+        "trip_04_noon_cold_sky.jpg",
+        "trip_05_neon_blue_night.jpg",
+        "hist_04_green_forest.jpg",
+        "junk_01_blurry_pocket.jpg"
+      ]
+    },
+    {
+      "id": "vertical_strip_cinematic",
+      "description": "电影感竖拼意图识别与3张配图筛选",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "找3张暖调日落海边配图，我要竖拼起来",
+      "target_count": 3,
+      "expected_layout": "vertical_strip",
+      "forbidden_ids": [
+        "trip_04_noon_cold_sky.jpg",
+        "trip_05_neon_blue_night.jpg",
+        "hist_04_green_forest.jpg",
+        "junk_01_blurry_pocket.jpg"
+      ]
+    }
+  ],
+  "semantic_retrieval_cases": [
+    {
+      "id": "zh_night_neon",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "query": "蓝调夜晚城市灯光",
+      "expected_ids": ["trip_05_neon_blue_night.jpg"],
+      "max_delta_e": 60.0,
+      "text_weight": 0.65
+    },
+    {
+      "id": "zh_neon_night_short",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "query": "霓虹夜景",
+      "expected_ids": ["trip_05_neon_blue_night.jpg"],
+      "max_delta_e": 60.0,
+      "text_weight": 0.65
+    },
+    {
+      "id": "zh_green_forest",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "query": "绿色森林",
+      "expected_ids": ["hist_04_green_forest.jpg"],
+      "max_delta_e": 60.0,
+      "text_weight": 0.65
+    },
+    {
+      "id": "zh_warm_sunset",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "query": "暖调日落海边",
+      "expected_ids": [
+        "trip_01_sea_sunset.jpg",
+        "trip_02_warm_coffee.jpg",
+        "trip_03_beach_walk.jpg",
+        "hist_02_amber_window.jpg"
+      ],
+      "max_delta_e": 35.0,
+      "text_weight": 0.35
+    }
+  ],
+  "hitl_cases": [
+    {
+      "id": "hitl_replace_slot_2",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "凑一个4张图的暖调日落朋友圈拼图",
+      "target_count": 4,
+      "feedback": "第2张换成其他暖调氛围图",
+      "expected_replaced_slots": [2]
+    },
+    {
+      "id": "hitl_replace_last_slot",
+      "hero_photo_id": "hero_sunset_portrait.jpg",
+      "user_intent": "凑一个3张图的暖调日落配图",
+      "target_count": 3,
+      "feedback": "最后一张换一张别的温暖空镜",
+      "expected_replaced_slots": [3]
+    }
+  ]
+}

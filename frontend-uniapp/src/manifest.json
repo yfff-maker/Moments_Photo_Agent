@@ -1,0 +1,21 @@
+{
+  "name": "Moments.ai",
+  "appid": "",
+  "description": "多模态朋友圈智能选图与拼图策展 Agent",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "title": "Moments.ai — 朋友圈选图 Agent",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  }
+}

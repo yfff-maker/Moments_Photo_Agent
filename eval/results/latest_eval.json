@@ -1,0 +1,387 @@
+{
+  "timestamp": "2026-12-17T14:42:13",
+  "vlm_mode": "mock_vlm",
+  "siglip_evaluated": true,
+  "exp1_agent_loop": {
+    "single_shot": {
+      "mode": "single_shot",
+      "cases": 4,
+      "completion_rate": 0.5,
+      "avg_fill_ratio": 0.775,
+      "avg_clean_precision": 1.0,
+      "avg_delta_e": 3.48,
+      "avg_rounds": 1,
+      "p95_latency_ms": 203.4,
+      "details": [
+        {
+          "case_id": "same_trip_small",
+          "target_count": 2,
+          "selected_count": 2,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 2.69,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 163.7
+        },
+        {
+          "case_id": "same_trip_refill_5",
+          "target_count": 5,
+          "selected_count": 3,
+          "completed": false,
+          "fill_ratio": 0.6,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.74,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 161.0
+        },
+        {
+          "case_id": "cross_album_refill_6",
+          "target_count": 6,
+          "selected_count": 3,
+          "completed": false,
+          "fill_ratio": 0.5,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.74,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 157.9
+        },
+        {
+          "case_id": "vertical_strip_cinematic",
+          "target_count": 3,
+          "selected_count": 3,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.74,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 203.4
+        }
+      ]
+    },
+    "agentic_loop": {
+      "mode": "agentic_loop",
+      "cases": 4,
+      "completion_rate": 1.0,
+      "avg_fill_ratio": 1.0,
+      "avg_clean_precision": 1.0,
+      "avg_delta_e": 3.45,
+      "avg_rounds": 1.5,
+      "p95_latency_ms": 351.2,
+      "details": [
+        {
+          "case_id": "same_trip_small",
+          "target_count": 2,
+          "selected_count": 2,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 2.69,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 136.7
+        },
+        {
+          "case_id": "same_trip_refill_5",
+          "target_count": 5,
+          "selected_count": 5,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.49,
+          "rounds": 2,
+          "steps": 8,
+          "layout_ok": true,
+          "latency_ms": 319.2
+        },
+        {
+          "case_id": "cross_album_refill_6",
+          "target_count": 6,
+          "selected_count": 6,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.88,
+          "rounds": 2,
+          "steps": 8,
+          "layout_ok": true,
+          "latency_ms": 351.2
+        },
+        {
+          "case_id": "vertical_strip_cinematic",
+          "target_count": 3,
+          "selected_count": 3,
+          "completed": true,
+          "fill_ratio": 1.0,
+          "clean_precision": 1.0,
+          "avg_delta_e": 3.74,
+          "rounds": 1,
+          "steps": 4,
+          "layout_ok": true,
+          "latency_ms": 210.0
+        }
+      ]
+    }
+  },
+  "exp2_retrieval_ablation": [
+    {
+      "embedder": "fast_64d",
+      "embedder_name": "fast-spatial-color-texture-64d",
+      "recall_mode": "metadata_only",
+      "recall_at_1": 0.25,
+      "recall_at_5": 0.25,
+      "mrr_at_5": 0.25,
+      "avg_query_ms": 5.1,
+      "index_scan_ms": 711.3,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    },
+    {
+      "embedder": "fast_64d",
+      "embedder_name": "fast-spatial-color-texture-64d",
+      "recall_mode": "vector_only",
+      "recall_at_1": 0.25,
+      "recall_at_5": 0.25,
+      "mrr_at_5": 0.25,
+      "avg_query_ms": 28.5,
+      "index_scan_ms": 711.3,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    },
+    {
+      "embedder": "fast_64d",
+      "embedder_name": "fast-spatial-color-texture-64d",
+      "recall_mode": "hybrid_rrf",
+      "recall_at_1": 0.25,
+      "recall_at_5": 0.25,
+      "mrr_at_5": 0.25,
+      "avg_query_ms": 36.9,
+      "index_scan_ms": 711.3,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    },
+    {
+      "embedder": "siglip2_768d",
+      "embedder_name": "openclip-ViT-B-16-SigLIP2(cuda)",
+      "recall_mode": "metadata_only",
+      "recall_at_1": 0.25,
+      "recall_at_5": 0.25,
+      "mrr_at_5": 0.25,
+      "avg_query_ms": 6.9,
+      "index_scan_ms": 42490.8,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": null
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    },
+    {
+      "embedder": "siglip2_768d",
+      "embedder_name": "openclip-ViT-B-16-SigLIP2(cuda)",
+      "recall_mode": "vector_only",
+      "recall_at_1": 0.25,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.5417,
+      "avg_query_ms": 189.6,
+      "index_scan_ms": 42490.8,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "hist_02_amber_window.jpg",
+          "first_expected_rank": 2
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "hist_03_golden_street.jpg",
+          "first_expected_rank": 3
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "hist_01_autumn_leaves.jpg",
+          "first_expected_rank": 3
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "hist_02_amber_window.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    },
+    {
+      "embedder": "siglip2_768d",
+      "embedder_name": "openclip-ViT-B-16-SigLIP2(cuda)",
+      "recall_mode": "hybrid_rrf",
+      "recall_at_1": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "avg_query_ms": 173.2,
+      "index_scan_ms": 42490.8,
+      "details": [
+        {
+          "case_id": "zh_night_neon",
+          "query": "蓝调夜晚城市灯光",
+          "top1": "trip_05_neon_blue_night.jpg",
+          "first_expected_rank": 1
+        },
+        {
+          "case_id": "zh_neon_night_short",
+          "query": "霓虹夜景",
+          "top1": "trip_05_neon_blue_night.jpg",
+          "first_expected_rank": 1
+        },
+        {
+          "case_id": "zh_green_forest",
+          "query": "绿色森林",
+          "top1": "hist_04_green_forest.jpg",
+          "first_expected_rank": 1
+        },
+        {
+          "case_id": "zh_warm_sunset",
+          "query": "暖调日落海边",
+          "top1": "trip_01_sea_sunset.jpg",
+          "first_expected_rank": 1
+        }
+      ]
+    }
+  ],
+  "exp3_contact_sheet_efficiency": {
+    "candidate_count": 10,
+    "naive_multi_image_tokens": 8415,
+    "contact_sheet_tokens": 1530,
+    "token_reduction_pct": 81.8,
+    "naive_payload_kb": 171.0,
+    "contact_sheet_payload_kb": 77.7,
+    "payload_reduction_pct": 54.5
+  },
+  "exp4_hitl_refinement": {
+    "cases": 2,
+    "slot_preservation_rate": 1.0,
+    "blacklist_compliance_rate": 1.0,
+    "replacement_success_rate": 1.0,
+    "avg_refine_latency_ms": 383.9,
+    "details": [
+      {
+        "case_id": "hitl_replace_slot_2",
+        "feedback": "第2张换成其他暖调氛围图",
+        "untouched_slots_preserved": true,
+        "blacklist_compliant": true,
+        "target_slot_replaced": true,
+        "refine_latency_ms": 370.4
+      },
+      {
+        "case_id": "hitl_replace_last_slot",
+        "feedback": "最后一张换一张别的温暖空镜",
+        "untouched_slots_preserved": true,
+        "blacklist_compliant": true,
+        "target_slot_replaced": true,
+        "refine_latency_ms": 397.4
+      }
+    ]
+  }
+}

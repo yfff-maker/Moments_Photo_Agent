@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+data/album_index.db
+data/qdrant_local/
+data/qdrant_storage/
+data/artifacts/
+data/uploads/
+data/demo_album/*.jpg
+frontend-uniapp/node_modules/
+frontend-uniapp/dist/
+*.log
